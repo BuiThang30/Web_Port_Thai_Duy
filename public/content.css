@@ -1,0 +1,1273 @@
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: url('font/HelveticaNeueLight.otf') format('opentype');
+  font-weight: 400;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: 'Helvetica Neue';
+  src: url('font/HelveticaNeueBold.otf') format('opentype');
+  font-weight: 700;
+  font-style: normal;
+}
+
+@font-face {
+  font-family: '1FTV Avilock';
+  src: url('font/1FTV-Avilock-Bold.otf') format('opentype');
+  font-weight: normal;
+  font-style: normal;
+}
+
+/* Reset */
+html, body {
+  margin: 0;
+  padding: 0;
+  height: fit-content;
+  overflow-x: hidden;
+  overflow-y: auto;
+  font-family: "Helvetica Neue";
+}
+
+/* Nền gradient + ảnh mờ */
+.background {
+  position: relative;
+  width: 100%;
+  height: auto;
+  background: none;
+  overflow: hidden;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.background::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: url("image/background.svg") top center / cover no-repeat;
+  opacity: 0.95;
+  filter: brightness(1);
+  z-index: 0;
+}
+
+/* Header chính */
+.header {
+  position: relative;
+  width: 90%;
+  margin-top: 50px;
+  z-index: 1;
+}
+
+/* Ảnh header */
+.header-bg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* --- Nút quay lại --- */
+.back-btn {
+  position: fixed;
+  top: 20px;
+  left: 40px;
+  width: 87px;
+  height: 87px;
+  background: transparent;
+  border: none;
+  cursor: pointer;
+  z-index: 999;
+  transition: transform 0.2s ease, filter 0.2s ease;
+}
+
+.back-btn img {
+  width: 100%;
+  height: 100%;
+  object-fit: contain;
+}
+
+.back-btn:hover {
+  transform: scale(1.05);
+  filter: brightness(1.2);
+}
+
+/* --- Tiêu đề chữ --- */
+.title {
+  position: absolute;
+  bottom: -90px;
+  left: 50%;
+  transform: translateX(-50%);
+  color: #0D118E;
+  text-shadow: 0 5.771px 5.771px rgba(0, 0, 0, 0.25);
+  font-family: "1FTV Avilock";
+  font-size: 184.682px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  letter-spacing: 2px;
+  text-transform: uppercase;
+  margin: 0;
+  z-index: 2;
+  background: transparent;
+  white-space: nowrap;
+}
+
+/* Khung tổng */
+.info-section {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 40px;
+  width: 90%;
+  border-radius: 20px;
+  opacity: 0.95;
+  background: #60B1F8;
+  padding: 0;
+  margin: 0;
+}
+.info-image{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+}
+
+.info-image1{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: row;
+}
+/* Cột trái: ảnh minh họa */
+.info-image img {
+  width: auto;
+  height: 100%;
+  border-radius: 20px;
+  object-fit: cover;
+  margin-bottom: -3.5px;
+  padding: 0;
+}
+
+.info-text {
+  flex: 1;
+  color: #0D118E;
+  text-align: justify;
+  font-family: "Helvetica Neue";
+  border-radius: 20px;
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+}
+
+.info-text strong {
+  font-weight: bold;
+  color: #001B8C;
+}
+
+.info-text ul {
+  list-style-type: disc;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.info-text p {
+  margin: 0;
+}
+
+.info-text li {
+  line-height: 1.6;
+  margin: 0;
+  padding: 0;
+}
+.info-text a{
+  color: #0D118E;
+}
+
+.info-text strong:hover{
+  color: #FFD700;
+}
+
+.info-text a:hover{
+  color: #FFD700;
+}
+
+.risk-box a{
+  color: #D6ECFF;
+}
+
+/* --- Khung chính --- */
+.risk-box {
+  position: relative;
+  width: 90%;
+  background: #2154ED;
+  color: #fff;
+  padding: 50px 0;
+  border-radius: 20px;
+  line-height: 1.6;
+  overflow: hidden;
+  margin: 0 auto;
+}
+
+.risk-box::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  opacity: 0.2;
+  z-index: 0;
+}
+
+.risk-box h2 {
+  font-size: 26px;
+  font-weight: 700;
+  margin-top: 0;
+  margin-bottom: 20px;
+  position: relative;
+  z-index: 1;
+}
+
+.risk-box ul {
+  list-style-type: disc;
+  padding-left: 25px;
+  margin: 0;
+  position: relative;
+  z-index: 1;
+}
+
+.risk-box li {
+  font-size: 26px;
+  margin-bottom: 10px;
+}
+
+/* --- Danh sách phụ --- */
+.sub-list,
+.sub-list ul,
+.sub-list li {
+  list-style: none !important;
+  list-style-type: none !important;
+  margin: 0;
+  padding: 0;
+}
+
+.sub-list li::before {
+  content: "> ";
+  color: white;
+  margin-right: 5px;
+}
+
+/* --- Liên kết gạch chân đậm --- */
+.highlight {
+  font-weight: 700;
+  text-decoration: underline;
+  color: #fff;
+  transition: color 0.3s ease;
+}
+
+.highlight:hover {
+  color: #FFD700;
+}
+
+/* Đảm bảo thẻ <a> hoạt động */
+.highlight a {
+  color: inherit;
+  text-decoration: none;
+}
+
+.highlight a:hover {
+  color: #FFD700;
+  text-decoration: underline;
+}
+
+
+
+.top, .bottom {
+  max-width: 100%;
+  border-radius: 20px;
+}
+
+.image-frame {
+  border-radius: 10px;
+  padding: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  min-height: 220px;
+  box-sizing: border-box;
+  overflow: hidden;
+}
+
+.image-frame img {
+  width: 100%;
+  height: auto;
+  display: block;
+  border-radius: 6px;
+  object-fit: contain;
+}
+
+.links{
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.links a{
+  color: #fff;
+  font-size: 26px;
+}
+
+.links a:hover{
+  color: #FFD700;
+}
+
+
+.links1{
+  display: flex;
+  justify-content: flex-start;
+  flex-direction: row;
+  gap: 40px;
+  margin-top: 10px;
+}
+
+.links1 a{
+  color: #0D118E;
+  font-size: 26px;
+}
+
+.links1 a:hover{
+  color: #FFD700;
+}
+
+.main-text h3{
+  color: #fff;
+  font-size: 26px;
+  font-style: italic;
+}
+
+.note{
+  margin: -70px auto 30px;
+  color: #0D118E;
+  text-align: center;
+  font-family: "Helvetica Neue";
+  font-size: 24px;
+  font-style: italic;
+  font-weight: 400;
+  opacity: 0.95;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  max-width: 90%;
+}
+
+.main-title{
+  color: #2154ED;
+  font-family: "Helvetica Neue";
+  font-size: 128px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: normal;
+  opacity: 0.95;
+}
+
+.main-title strong{
+  font-weight: 700;
+  font-style: italic;
+}
+
+.image-box{
+  display: flex;
+  justify-content: center;
+  align-items: flex-start;
+  flex-direction: row;
+  max-width: 100%;
+}
+
+.image-box img{
+  border-radius: 20px;
+}
+
+.image-box .content{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 100%;
+}
+
+.image-section .note1{
+  color: #D6ECFF;
+  text-align: center;
+  font-family: "Helvetica Neue";
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  max-width: 90%;
+  margin: 0 auto;
+}
+.image-section p{
+  color: #D6ECFF;
+  text-align: justify;
+  font-family: "Helvetica Neue";
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+}
+
+.image-section{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 80%;
+}
+
+.text-section{
+  color: #D6ECFF;
+  padding: 30px 30px 0;
+}
+.text-section ul{
+  color:#D6ECFF;
+  list-style-type: disc;
+  font-size: 26px;
+  margin: 0;
+}
+.text-section li{
+  margin: 0;
+  padding: 0;
+}
+.text-section p{
+  margin: 0;
+  font-size: 26px;
+}
+
+.box-image{
+  border-radius: 20px;
+  background: #FFF;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  max-width: 50%;
+}
+
+.image-section1{
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  flex-direction: column;
+  width: 80%;
+}
+
+.image-section1 .note1{
+  color: #D6ECFF;
+  text-align: center;
+  font-family: "Helvetica Neue";
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  max-width: 90%;
+  margin: 0 auto;
+}
+.image-section1 p{
+  color: #D6ECFF;
+  text-align: justify;
+  font-family: "Helvetica Neue";
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+}
+
+.chemo-section {
+  background-color: #60B1F8;
+  border-radius: 20px;
+  overflow: hidden;
+  opacity: 0.95;
+  width: 90%;
+  margin: 40px auto;
+  box-sizing: border-box;
+}
+
+.chemo-img {
+  float: right;
+  width: 38%;
+  shape-outside: inset(0);
+  clip-path: inset(0);
+  object-fit: cover;
+  display: block;
+  border: 20px;
+}
+
+
+/* Phần chữ */
+.chemo-text {
+  color: #133DBC;
+  font-family: "Helvetica Neue", sans-serif;
+  font-size: 26px;
+  font-weight: 400;
+  line-height: 1.5;
+  padding: 40px;
+}
+
+/* Định dạng heading và list */
+.chemo-text h2,
+.chemo-text h3,
+.chemo-text strong {
+  color: #133DBC;
+}
+
+.chemo-text ul {
+  margin: 10px 0 20px 20px;
+  padding-left: 20px;
+}
+
+
+.hormone-section {
+  background-color: #2154ED;
+  border-radius: 20px;
+  width: 90%;
+  margin: 40px auto;
+  overflow: hidden;
+  box-sizing: border-box;
+  opacity: 0.95;
+}
+
+.hormone-images {
+  display: flex;
+  justify-content: space-between;
+  gap: 10px;
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  padding: 20px;
+}
+
+.hormone-img-box {
+  width: 50%;
+  text-align: center;
+}
+
+.hormone-img-box img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.hormone-img-box p {
+  color: #2154ED;
+  text-align: center;
+  font-family: "Helvetica Neue";
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  margin-top: 10px;
+}
+
+.hormone-text {
+  color: #D6ECFF;
+  font-family: "Helvetica Neue";
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  padding: 40px;
+}
+
+.hormone-text strong {
+  font-weight: 700;
+}
+
+.hormone-text ul {
+  margin: 10px 0 20px 40px;
+  list-style-type: disc;
+}
+
+
+.targeted-section {
+  background-color: #60B1F8;
+  border-radius: 20px;
+  width: 90%;
+  margin: 40px auto;
+  overflow: hidden;
+  box-sizing: border-box;
+  opacity: 0.95;
+}
+
+.targeted-image {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  text-align: center;
+  padding: 20px;
+}
+
+.targeted-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.targeted-image p {
+  color: #2154ED;
+  text-align: center;
+  font-family: "Helvetica Neue";
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  margin-top: 10px;
+}
+
+.targeted-text {
+  color: #133DBC;
+  font-family: "Helvetica Neue";
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  padding: 40px;
+}
+
+.targeted-text strong {
+  font-weight: 700;
+}
+
+.targeted-text ul {
+  margin: 10px 0 20px 40px;
+  list-style-type: disc;
+}
+
+.immunotherapy-section {
+  background-color: #2154ED;
+  border-radius: 20px;
+  width: 90%;
+  margin: 40px auto;
+  overflow: hidden;
+  box-sizing: border-box;
+  opacity: 0.95;
+}
+
+.immunotherapy-image {
+  background-color: #FFFFFF;
+  border-radius: 20px;
+  text-align: center;
+  padding: 20px;
+}
+
+.immunotherapy-image img {
+  width: 100%;
+  height: auto;
+  border-radius: 20px;
+}
+
+.immunotherapy-image p {
+  color: #2154ED;
+  text-align: center;
+  font-family: "Helvetica Neue";
+  font-size: 16px;
+  font-style: italic;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  margin-top: 10px;
+}
+
+.immunotherapy-text {
+  color: #D6ECFF;
+  font-family: "Helvetica Neue";
+  font-size: 26px;
+  font-style: normal;
+  font-weight: 400;
+  line-height: var(--Static-Headline-Medium-Line-Height, 36px);
+  padding: 40px;
+}
+
+.immunotherapy-text strong {
+  font-weight: 700;
+}
+
+.immunotherapy-text ul {
+  margin: 10px 0 20px 40px;
+  list-style-type: disc;
+}
+
+.inner1{
+  display: flex; 
+  flex-direction: row; 
+  gap: 40px; 
+  align-items: center; 
+  color: #0D118E;
+}
+
+
+/* ========== Responsive ========== */
+
+@media (max-width: 1535px){
+  .image-box img{
+    max-width: 100%;
+  }
+}
+
+@media (max-width: 1455px){
+  .info-image1{
+    flex-direction: column;
+  }
+}
+/* Laptop nhỏ (<= 1200px) */
+@media (max-width: 1200px) {
+  .title {
+    font-size: 150px;
+    bottom: -70px;
+  }
+
+  .info-text {
+    font-size: 22px;
+    line-height: 34px;
+  }
+
+  .risk-box {
+    padding: 40px;
+  }
+
+  .risk-box li {
+    font-size: 22px;
+  }
+
+  .main-title {
+    font-size: 96px;
+  }
+
+  .note {
+    font-size: 22px;
+  }
+
+  .image-box{
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .image-section p,
+  .text-section p,
+  .text-section ul,
+  .text-section li {
+    font-size: 22px;
+  }
+
+  .links a {
+    font-size: 24px;
+  }
+  .links1 a{
+    font-size: 24px;
+  }
+
+  .box-image {
+    width: 60%;
+  }
+
+  .image-section1 p {
+    font-size: 22px;
+  }
+
+  .chemo-text,
+  .hormone-text,
+  .targeted-text,
+  .immunotherapy-text {
+    font-size: 24px;
+    padding: 35px;
+  }
+
+  .hormone-img-box p,
+  .targeted-image p,
+  .immunotherapy-image p {
+    font-size: 15px;
+  }
+}
+
+/* Tablet ngang (<= 1024px) */
+@media (max-width: 1024px) {
+  .title {
+    font-size: 120px;
+    bottom: -60px;
+  }
+
+  .info-section {
+    flex-direction: column;
+    gap: 20px;
+    padding: 20px;
+  }
+
+  .info-image img {
+    width: 100%;
+    height: auto;
+  }
+
+  .info-image1 img {
+    width: 100%;
+    height: auto;
+  }
+  .info-text {
+    font-size: 20px;
+    text-align: left;
+  }
+
+  .risk-box {
+    padding: 35px 0;
+  }
+
+  .risk-box h2 {
+    font-size: 24px;
+  }
+
+  .risk-box li {
+    font-size: 20px;
+  }
+
+  .main-title {
+    font-size: 80px;
+    text-align: center;
+  }
+
+  .note {
+    margin-top: -50px;
+    font-size: 20px;
+  }
+
+  .image-box {
+    gap: 25px;
+  }
+
+  .box-image {
+    width: 70%;
+  }
+
+  .image-section p,
+  .image-section1 p {
+    font-size: 20px;
+  }
+
+  .image-section .note1{
+    font-size: 14px;
+  }
+
+  .image-section1 .note1{
+    font-size: 14px;
+  }
+
+  .image-section img{
+    max-width: 90%;
+  }
+
+  .text-section {
+    padding: 20px;
+  }
+
+  .text-section p,
+  .text-section ul {
+    font-size: 20px;
+  }
+
+  .links {
+    gap: 25px;
+  }
+
+  .links a {
+    font-size: 22px;
+  }
+
+  .links1 {
+    gap: 25px;
+  }
+
+  .links1 a {
+    font-size: 22px;
+  }
+  .hormone-images {
+    gap: 8px;
+  }
+
+  .hormone-text,
+  .targeted-text,
+  .immunotherapy-text,
+  .chemo-text {
+    font-size: 22px;
+    padding: 30px;
+  }
+
+  .chemo-img {
+    width: 45%;
+  }
+
+  .hormone-img-box img {
+    border-radius: 15px;
+  }
+}
+
+/* Tablet dọc & điện thoại lớn (<= 768px) */
+@media (max-width: 768px) {
+  .header {
+    width: 95%;
+    margin-top: 30px;
+  }
+
+  .title {
+    position: static;
+    transform: none;
+    text-align: center;
+    font-size: 80px;
+    margin-top: 20px;
+  }
+
+  .info-section {
+    width: 90%;
+    flex-direction: column;
+    gap: 15px;
+    border-radius: 16px;
+  }
+
+  .info-text {
+    font-size: 18px;
+    line-height: 30px;
+    padding: 10px 5px;
+  }
+
+  .risk-box {
+    width: 95%;
+    padding: 25px 0;
+  }
+
+  .risk-box li {
+    font-size: 18px;
+  }
+
+  .links {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .links a {
+    font-size: 20px;
+  }
+
+  .links1 {
+    flex-wrap: wrap;
+    gap: 20px;
+  }
+
+  .links1 a {
+    font-size: 20px;
+  }
+
+  .back-btn {
+    width: 70px;
+    height: 70px;
+    left: 20px;
+  }
+
+   .main-title {
+    font-size: 60px;
+    text-align: center;
+  }
+
+  .note {
+    font-size: 18px;
+    margin-top: -30px;
+  }
+
+  .image-box {
+    width: 100%;
+    gap: 20px;
+  }
+
+  .box-image {
+    width: 85%;
+  }
+
+  .image-frame {
+    min-height: 180px;
+  }
+
+  .image-section p,
+  .image-section1 p {
+    font-size: 18px;
+  }
+
+  .image-section .note1{
+    font-size: 12px;
+  }
+
+  .image-section1 .note1{
+    font-size: 12px;
+  }
+
+  .text-section {
+    padding: 15px;
+  }
+
+  .text-section p,
+  .text-section ul {
+    font-size: 18px;
+  }
+
+  .hormone-images {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .hormone-img-box {
+    width: 90%;
+  }
+
+  .hormone-img-box img {
+    width: 100%;
+  }
+
+  .chemo-img {
+    float: none;
+    display: block;
+    width: 80%;
+    margin: 0 auto 20px;
+  }
+
+  .chemo-text,
+  .hormone-text,
+  .targeted-text,
+  .immunotherapy-text {
+    font-size: 20px;
+    padding: 25px;
+  }
+  .inner1{
+    flex-direction: column;
+  }
+  .inner1 .main-text{
+    width: 100%;
+  }
+  .inner1 .links1{
+    width: 100%;
+  }
+}
+
+/* Điện thoại vừa (<= 576px) */
+@media (max-width: 576px) {
+  .title {
+    font-size: 52px;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .info-section {
+    width: 85%;
+    gap: 10px;
+  }
+
+  .info-text {
+    font-size: 16px;
+    padding: 10px;
+  }
+
+  .risk-box {
+    width: 100%;
+    padding: 20px 0;
+  }
+
+  .risk-box li {
+    font-size: 16px;
+  }
+
+  .back-btn {
+    width: 60px;
+    height: 60px;
+  }
+
+    .main-title {
+    font-size: 46px;
+  }
+
+  .note {
+    font-size: 16px;
+    margin-top: -20px;
+  }
+
+  .box-image {
+    width: 95%;
+  }
+
+  .image-frame {
+    min-height: 150px;
+  }
+
+  .image-section p,
+  .image-section1 p {
+    font-size: 16px;
+    line-height: 1.5;
+  }
+
+  .text-section {
+    padding: 10px;
+  }
+
+  .image-section .note1{
+    font-size: 10px;
+  }
+
+  .image-section1 .note1{
+    font-size: 10px;
+  }
+
+  .text-section p,
+  .text-section ul {
+    font-size: 16px;
+  }
+
+  .links {
+    gap: 10px;
+  }
+
+  .links a {
+    font-size: 18px;
+  }
+
+  .links1 {
+    gap: 10px;
+  }
+
+  .links1 a {
+    font-size: 18px;
+  }
+
+  .chemo-section,
+  .hormone-section,
+  .targeted-section,
+  .immunotherapy-section {
+    width: 95%;
+    margin: 20px auto;
+  }
+
+  .chemo-img {
+    width: 100%;
+  }
+
+  .hormone-img-box,
+  .targeted-image,
+  .immunotherapy-image {
+    padding: 15px;
+  }
+
+  .hormone-text,
+  .targeted-text,
+  .immunotherapy-text,
+  .chemo-text {
+    font-size: 18px;
+    padding: 20px;
+  }
+
+  .hormone-img-box p,
+  .targeted-image p,
+  .immunotherapy-image p {
+    font-size: 14px;
+  }
+}
+
+/* Điện thoại nhỏ (<= 420px) */
+@media (max-width: 420px) {
+  .title {
+    font-size: 38px;
+    letter-spacing: 1px;
+  }
+
+  .info-text {
+    font-size: 15px;
+    line-height: 26px;
+  }
+
+  .risk-box {
+    padding: 15px 0;
+  }
+
+  .risk-box h2 {
+    font-size: 20px;
+  }
+
+  .risk-box li {
+    font-size: 15px;
+  }
+
+  .back-btn {
+    width: 55px;
+    height: 55px;
+    top: 15px;
+    left: 15px;
+  }
+
+  .main-title {
+    font-size: 36px;
+  }
+
+  .note {
+    font-size: 14px;
+    margin: -10px auto 20px;
+  }
+
+  .box-image {
+    width: 100%;
+  }
+
+  .image-frame {
+    padding: 6px;
+    min-height: 130px;
+  }
+
+  .image-section p,
+  .image-section1 p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+
+  .text-section p,
+  .text-section ul {
+    font-size: 14px;
+  }
+
+  .links {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .links a {
+    font-size: 16px;
+  }
+
+  .links1 {
+    flex-direction: column;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .links1 a {
+    font-size: 16px;
+  }
+
+  .chemo-text,
+  .hormone-text,
+  .targeted-text,
+  .immunotherapy-text {
+    font-size: 16px;
+    line-height: 1.4;
+    padding: 15px;
+  }
+
+  .hormone-img-box p,
+  .targeted-image p,
+  .immunotherapy-image p {
+    font-size: 13px;
+    line-height: 1.3;
+  }
+
+  .chemo-img {
+    width: 100%;
+    height: auto;
+  }
+}

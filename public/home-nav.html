@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Thai Duy Portfolio</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="background">
+    <button class="home-back">
+      <img src="image/back.png" alt="Back">
+    </button>
+    
+    <div class="body-container">
+      <div class="image-wrapper">
+        <img src="image/home.png" alt="Body Map" class="body-image">
+
+        <!-- Các nút nằm TRONG .image-wrapper -->
+        <button class="hotspot melanoma" data-link="/melanoma">Melanoma</button>
+        <button class="hotspot lung" data-link="/lung">Lung cancer</button>
+        <button style="width: max-content;" class="hotspot breast" data-link="/breast">Breast cancer</button>
+        <button style="width: min-content;" class="hotspot colorectal" data-link="/colorectal">Colorectal cancer</button>
+        <button class="hotspot prostate" data-link="/prostate">Prostate cancer</button>
+      </div>
+    </div>
+  </div>
+  <script src="script.js"></script>
+</body>
+</html>
