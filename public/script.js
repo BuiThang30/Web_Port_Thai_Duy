@@ -14,9 +14,10 @@ document.addEventListener("DOMContentLoaded", () => {
 const backBtnEl = document.querySelector('.back-btn');
 if (backBtnEl) {
   backBtnEl.addEventListener('click', () => {
-    window.location.href = "/home-nav";
+    window.history.back();
   });
 }
+
 
 const backBtn = document.querySelector('.home-back');
 if (backBtn) {

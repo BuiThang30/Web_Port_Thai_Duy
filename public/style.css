@@ -92,7 +92,7 @@ html, body {
 }
 
 /* --- Canh vị trí các nút --- */
-.melanoma   { top: 17%; left: 22.3%; }
+.melanoma   { top: 17%; left: 21%; }
 .lung       { top: 48%; left: 19.3%; }
 .breast     { top: 23%; left: 82%; }
 .colorectal { top: 60%; left: 79%; }
